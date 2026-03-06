@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NutriFlow</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="shortcut icon" href="high-impact-red-neon-gym-icon-with-dark-background_462839-2310.png" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Nutri<span class="brand-flow">Flow Pro</span></div>
+    <div class="top-actions">
+      <button id="resetAll" class="btn-square" title="Reset all data">⟳ Reset All Data</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <p class="subtitle">Fuel Your Health, Flow Your Life.</p>
+
+    <nav class="tabs" id="tabs">
+      <button data-tab="dashboard" class="tab active"><i class="fas fa-chart-line"></i> Dashboard</button>
+      <button data-tab="workouts" class="tab"><i class="fas fa-dumbbell"></i> Workouts</button>
+      <button data-tab="nutrition" class="tab"><i class="fas fa-apple-alt"></i> Nutrition</button>
+      <button data-tab="hydration" class="tab"><i class="fas fa-tint"></i> Hydration</button>
+      <button data-tab="sleep" class="tab"><i class="fas fa-bed"></i> Sleep </button>
+      <button data-tab="steps" class="tab"><i class="fas fa-walking"></i> Step Tracker</button>
+    </nav>
+
+    <section id="content">
+      <!-- Dashboard -->
+      <section id="dashboard" class="page">
+        <div class="card big">
+          <h3>Daily Nutrition</h3>
+          <div class="grid-2">
+            <div class="center">
+              <div class="progress-ring" id="calorieRing" aria-hidden="true">
+                <svg viewBox="0 0 120 120" class="ring-svg">
+                  <defs>
+                    <linearGradient id="gAccent" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#ff6b65"/>
+                      <stop offset="100%" stop-color="#e2423f"/>
+                    </linearGradient>
+                  </defs>
+                  <circle class="ring-bg" cx="60" cy="60" r="50"></circle>
+                  <circle class="ring-fg" cx="60" cy="60" r="50" stroke="url(#gAccent)"></circle>
+                </svg>
+                <div class="ring-center">
+                  <div id="currentIntakeBig" class="count">0</div>
+                  <small id="goalText">of 2000 calories</small>
+                  <small id="percentText">0%</small>
+                </div>
+              </div>
+
+              <div class="pill-row">
+                <div class="pill green">
+                  <small>Remaining</small>
+                  <strong id="remaining">2000</strong>
+                </div>
+                
+                <div class="pill red"><small>Progress</small><strong id="progressPercent">0%</strong></div>
+              </div>
+            </div>
+
+            <div>
+              <h4>+ Add Calories</h4>
+              <div class="form-row">
+                <input id="calName" placeholder="e.g. Breakfast" />
+                <input id="calAmount" type="number" min="0" placeholder="300" />
+              </div>
+              <button id="addCalBtn" class="btn-red btn-block">Add to Daily Intake</button>
+
+              <hr />
+
+              <h4>Daily Goal</h4>
+              <div class="form-row">
+                <input id="calGoal" type="number" min="0" />
+              </div>
+              <button id="updateGoalBtn" class="btn-outline btn-block">Update Goal</button>
+              <button id="resetCaloriesBtn" class="btn-red btn-block">Reset Daily Calories</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card small-cards">
+          <div class="small">
+            <div class="icon"><i class="fas fa-utensils"></i></div>
+            <div>
+              <small>Current Intake</small>
+              <div id="currentIntake">0</div>
+            </div>
+          </div>
+          <div class="small">
+            <div class="icon"><i class="fas fa-bullseye"></i></div>
+            <div>
+              <small>Daily Goal</small>
+              <div id="currentGoal">2000</div>
+            </div>
+          </div>
+          <div class="small">
+            <div class="icon"><i class="fas fa-chart-line"></i></div>
+            <div>
+              <small>Progress</small>
+              <div id="currentProgress">0%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card tips">
+          <h4>Nutrition Tips</h4>
+          <div class="tip-grid">
+            <div><strong>Balanced Intake</strong><p>Include proteins, carbs and healthy fats in each meal.</p></div>
+            <div><strong>Portion Control</strong><p>Watch portions to avoid overeating.</p></div>
+            <div><strong>Stay Hydrated</strong><p>Aim for ~6–8 glasses daily.</p></div>
+            <div><strong>Choose Whole Foods</strong><p>Prefer whole grains and fresh produce.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Workouts -->
+      <section id="workouts" class="page hidden">
+        <div class="card">
+          <h3>+ Add New Workout</h3>
+          <div class="form-row">
+            <select id="workoutType">
+              <option value="">Select workout</option>
+              <option>Running</option>
+              <option>Swimming</option>
+              <option>Yoga</option>
+              <option>Strength</option>
+              <option>Walking</option>
+            </select>
+            <input id="workoutDuration" type="number" min="1" placeholder="Duration (min)" value="30" />
+            <input id="workoutCalories" type="number" min="0" placeholder="Calories burned" value="250" />
+          </div>
+          <button id="addWorkoutBtn" class="btn-red btn-block">Add Workout</button>
+        </div>
+
+        <div class="card small-cards">
+          <div class="small">
+            <div class="icon"><i class="fas fa-calendar-check"></i></div>
+            <div><small>Total Workouts</small><div id="totalWorkouts">0</div></div>
+          </div>
+          <div class="small">
+            <div class="icon"><i class="fas fa-clock"></i></div>
+            <div><small>Total Minutes</small><div id="totalMinutes">0</div></div>
+          </div>
+          <div class="small">
+            <div class="icon"><i class="fas fa-fire"></i></div>
+            <div><small>Total Calories</small><div id="totalCalories">0</div></div>
+          </div>
+        </div>
+
+        <div class="card history" id="workoutHistory">
+          <h3>Workout History</h3>
+          <div id="workoutList" class="list-empty">No workouts logged yet. Add your first workout above!</div>
+        </div>
+      </section>
+
+      <!-- Nutrition -->
+      <section id="nutrition" class="page hidden">
+        <div class="card">
+          <h3>Nutrition Log</h3>
+          <div id="calorieList" class="list-empty">No calories logged yet.</div>
+        </div>
+      </section>
+
+      <!-- Hydration -->
+      <section id="hydration" class="page hidden">
+        <div class="card">
+          <h3>Hydration</h3>
+          <div class="form-row">
+            <input id="hydrationAmount" type="number" min="0" placeholder="Amount (ml)" />
+            <button id="addHydrationBtn" class="btn-red">Add</button>
+          </div>
+        </div>
+        <div class="card history">
+          <h3>Hydration History</h3>
+          <div id="hydrationList" class="list-empty">No hydration entries yet.</div>
+        </div>
+      </section>
+
+      <!-- Sleep -->
+      <section id="sleep" class="page hidden">
+        <div class="card">
+          <h3>Sleep Recovery</h3>
+          <div class="form-row">
+            <input id="sleepStart" type="datetime-local" />
+            <input id="sleepEnd" type="datetime-local" />
+          </div>
+          <button id="addSleepBtn" class="btn-red btn-block">Add Sleep Entry</button>
+        </div>
+
+        <div class="card history">
+          <h3>Sleep History</h3>
+          <div id="sleepList" class="list-empty">No sleep entries yet.</div>
+        </div>
+      </section>
+
+      <!-- Step Tracker -->
+      <section id="steps" class="page hidden">
+        <div class="card big">
+          <h3>Daily Steps</h3>
+          <div class="grid-2">
+            <div class="center">
+              <div class="progress-ring steps-ring" id="stepsRing" aria-hidden="true">
+                <svg viewBox="0 0 120 120" class="ring-svg">
+                  <defs>
+                    <linearGradient id="gSteps" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#19a66a"/>
+                      <stop offset="100%" stop-color="#0d8a52"/>
+                    </linearGradient>
+                  </defs>
+                  <circle class="ring-bg" cx="60" cy="60" r="50"></circle>
+                  <circle class="ring-fg steps-ring-fg" cx="60" cy="60" r="50" stroke="url(#gSteps)"></circle>
+                </svg>
+                <div class="ring-center">
+                  <div id="currentStepsBig" class="count">0</div>
+                  <small id="stepsGoalText">of 10000 steps</small>
+                  <small id="stepsPercentText">0%</small>
+                </div>
+              </div>
+              <div class="pill-row">
+                <div class="pill green steps-pill"><small>Remaining</small><strong id="stepsRemaining">10000</strong></div>
+                <div class="pill green steps-pill"><small>Progress</small><strong id="stepsProgressPercent">0%</strong></div>
+              </div>
+            </div>
+
+            <div>
+              <h4>+ Add Steps</h4>
+              <div class="form-row">
+                <input id="stepsName" placeholder="e.g. Morning Walk" />
+                <input id="stepsAmount" type="number" min="0" placeholder="5000" />
+              </div>
+              <button id="addStepsBtn" class="btn-green btn-block">Add Steps</button>
+
+              <hr />
+
+              <h4>Daily Goal</h4>
+              <div class="form-row">
+                <input id="stepsGoal" type="number" min="0" placeholder="10000" />
+              </div>
+              <button id="updateStepsGoalBtn" class="btn-outline btn-block">Update Goal</button>
+              <button id="resetStepsBtn" class="btn-green btn-block">Reset Daily Steps</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card small-cards">
+          <div class="small steps-small">
+            <div class="icon"><i class="fas fa-walking"></i></div>
+            <div>
+              <small>Current Steps</small>
+              <div id="currentSteps">0</div>
+            </div>
+          </div>
+          <div class="small steps-small">
+            <div class="icon"><i class="fas fa-bullseye"></i></div>
+            <div>
+              <small>Daily Goal</small>
+              <div id="currentStepsGoal">10000</div>
+            </div>
+          </div>
+          <div class="small steps-small">
+            <div class="icon"><i class="fas fa-chart-line"></i></div>
+            <div>
+              <small>Progress</small>
+              <div id="currentStepsProgress">0%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card history">
+          <h3>Steps History</h3>
+          <div id="stepsList" class="list-empty">No steps logged yet. Add your first steps above!</div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>© 2025 <a href="https://github.com/Jones-6199/" target="_blank" rel="noopener noreferrer">Benziane Younes</a> • NutriFlow • </small>
+    <div class="footer-made">Made with <span class="code-icon">&lt;/&gt;</span> and lots of ☕</div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
